@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CodeStreak</title>
+  <script>
+    (function () {
+      const match = document.cookie.match(/(?:^|;\s*)theme=(light|dark)(?:;|$)/);
+      document.documentElement.dataset.theme = match ? match[1] : "dark";
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>CodeStreak</h1>
+    <div class="header-actions">
+      <div class="pills">
+        <span class="pill"><span class="pill-label">Streak</span> <b id="pill-streak">0</b></span>
+        <span class="pill"><span class="pill-label">XP</span> <b id="pill-xp">0</b></span>
+        <span class="pill"><span class="pill-label">Level</span> <b id="pill-level">1</b></span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span id="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- What you're doing right now -->
+    <section class="card wide now" id="now-card">
+      <span class="dot"></span>
+      <div>
+        <small id="now-label">Connecting…</small>
+        <h2 id="now-app">—</h2>
+      </div>
+    </section>
+
+    <!-- Streak -->
+    <section class="card">
+      <div class="streak">
+        <div class="flame" id="flame" aria-hidden="true">S</div>
+        <div>
+          <div class="big" id="streak">0</div>
+          <small>day streak · best <span id="best">0</span></small>
+        </div>
+      </div>
+      <div class="week" id="week"></div>
+    </section>
+
+    <!-- Daily goal and level -->
+    <section class="card">
+      <h3>Daily goal</h3>
+      <p id="goal-text">Code to start your streak</p>
+      <div class="bar"><div class="fill green" id="goal-fill"></div></div>
+      <small id="goal-numbers"></small>
+
+      <h3>Level <span id="level">1</span></h3>
+      <div class="bar"><div class="fill yellow" id="xp-fill"></div></div>
+      <small id="xp-numbers"></small>
+    </section>
+
+    <!-- Calendar -->
+    <section class="card">
+      <div class="cal-head">
+        <button class="btn" id="prev" aria-label="Previous month">‹</button>
+        <h3 id="month-name"></h3>
+        <button class="btn" id="next" aria-label="Next month">›</button>
+      </div>
+      <div class="calendar" id="calendar"></div>
+      <small class="legend"><i class="goal"></i> goal reached <i class="coded"></i> some coding <i class="used"></i> other use</small>
+    </section>
+
+    <!-- Apps on the selected day -->
+    <section class="card">
+      <h3 id="day-title">Today</h3>
+      <small id="day-total"></small>
+        <p id="top-app"></p>  
+      <ul class="apps" id="apps"></ul>
+    </section>
+
+    <section class="card wide">
+      <h3>Badges</h3>
+      <div class="badges" id="badges"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
