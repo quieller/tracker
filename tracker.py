@@ -127,7 +127,7 @@ def check_coding(app):
     if get_idle_seconds() >= config.CODING_IDLE_LIMIT:
         return False, "no keyboard or mouse input"
     if not changed:
-        return False, "no new code saved lately"
+        return False, "no new code or agent prompt lately"
     return True, None
 
 

@@ -7,7 +7,7 @@ CHECK_EVERY = 2
 # Raise it if you often watch tutorials without touching anything.
 IDLE_LIMIT = 5 * 60
 
-# Coding minutes needed in one day to keep your streak
+# Starting value only. After this, change the goal on the website.
 DAILY_GOAL_MINUTES = 30
 
 # XP rewards
@@ -37,6 +37,17 @@ CODING_APPS = [
 PROJECT_FOLDERS = [r"C:\Users\Ezecquiel\OneDrive\Desktop\TEMPORARY"]
 CODE_FILE_TYPES = [".py", ".js", ".ts", ".html", ".css", ".java", ".c", ".cpp", ".cs", ".php", ".sql"]
 PROOF_MINUTES = 10          # one real change counts for this long
+
+# Prompting an agent also counts: these chat files grow when you chat.
+# "~" is your user folder, "*" matches anything. Make it [] to turn this off.
+_VSCODE = [r"%APPDATA%\Code\User", r"%APPDATA%\Code - Insiders\User"]
+AGENT_CHAT_FILES = [
+    *(v + r"\workspaceStorage\*\chatSessions\*.json*" for v in _VSCODE),
+    *(v + r"\globalStorage\emptyWindowChatSessions\*.json*" for v in _VSCODE),
+    r"~/.copilot/session-state/**/*.jsonl",   # Copilot agent / CLI sessions
+    r"~/.claude/projects/**/*.jsonl",         # Claude Code
+    r"~/.codex/sessions/**/*.jsonl",          # Codex
+]
 CODING_IDLE_LIMIT = 2 * 60  # coding stops counting after this long with no input
 
 # Nicer names for the website (anything not listed shows its normal name)

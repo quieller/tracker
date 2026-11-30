@@ -3,7 +3,7 @@
 ## Run it
 1. Install Flask once:   pip install -r requirements.txt
 2. Start it:             python app.py
-3. Open:                 http://127.0.0.1:5000
+3. Open:                 http://127.0.0.1:47821
 
 ## Run in the background (Windows)
 1. Put the folder where it will stay.
@@ -17,7 +17,10 @@ If you move the folder, run install again.
 Set PROJECT_FOLDERS in config.py. Then coding counts only when:
 - a coding app is in front,
 - you used the keyboard or mouse in the last 2 minutes, and
-- real code changed in those folders in the last 10 minutes.
+- real code changed in those folders, or you prompted an agent, in the last 10 minutes.
+
+To check that your agent prompts are detected, run `python proof.py`, then send
+a prompt. A "Detected:" line should appear.
 
 Also: the goal is locked per day, and hand-edited database rows are ignored.
 It can't stop someone who edits the code, changes the clock forward, or
@@ -26,7 +29,8 @@ copies in code they didn't write.
 ## Where to change things
 | I want to...                          | File                 |
 |---------------------------------------|----------------------|
-| Change daily goal, coding apps, XP    | config.py            |
+| Change daily goal and extra goals     | the website          |
+| Change coding apps, XP                | config.py            |
 | Change colors and looks               | static/style.css     |
 | Change page layout                    | templates/index.html |
 | Change live updates / calendar        | static/script.js     |

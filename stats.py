@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 import config
 import database
+import goals
 
 
 def is_coding(app):
@@ -27,13 +28,13 @@ def coding_seconds(apps):
 
 
 def goal_for(day, goals):
-    return goals.get(day, config.DAILY_GOAL_MINUTES * 60)
+    return goals.get(day) or database.goal_minutes() * 60
 
 
 def goal_days(days):
     """The set of dates where you reached that day's coding goal."""
-    goals = database.daily_goals()
-    return {date.fromisoformat(d) for d, apps in days.items() if coding_seconds(apps) >= goal_for(d, goals)}
+    locked = database.daily_goals()
+    return {date.fromisoformat(d) for d, apps in days.items() if coding_seconds(apps) >= goal_for(d, locked)}
 
 
 def current_streak(done, today):
@@ -94,6 +95,12 @@ def summary():
         "coding_today": coding_seconds(days.get(today.isoformat(), {})),
         "goal_seconds": goal_for(today.isoformat(), database.daily_goals()),
         "week": week,
+        "main_goal": goals.main_goal(done),
+        "extra_goals": goals.extras(days),
+        "known_apps": sorted(
+            ({"key": a, "name": friendly(a)} for a in {a for apps in days.values() for a in apps}),
+            key=lambda item: item["name"].lower(),
+        ),
         "badges": [{"name": n, "info": i, "unlocked": u} for n, i, u in badges],
     }
 

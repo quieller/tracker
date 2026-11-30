@@ -1,14 +1,15 @@
-"""Start everything:  python app.py  then open http://127.0.0.1:5000"""
+"""Start everything:  python app.py  then open http://127.0.0.1:47821"""
 import logging
 import os
 import socket
 import sys
 import time
 
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 
 import config
 import database
+import goals
 import stats
 import tracker
 
@@ -49,6 +50,43 @@ def day(day):
 @app.route("/api/month/<month>")
 def month(month):
     return jsonify(stats.month_detail(month))
+
+
+def change(action):
+    """Run a goal change. Only accepts JSON, so other websites can't send one."""
+    data = request.get_json(silent=True) if request.is_json else None
+    if not isinstance(data, dict):
+        return jsonify(error="Expected JSON"), 400
+    try:
+        action(data)
+    except ValueError as error:
+        return jsonify(error=str(error)), 400
+    return jsonify(ok=True)
+
+
+@app.post("/api/goal")
+def set_main_goal():
+    return change(lambda d: goals.save_main(d.get("minutes"), d.get("days")))
+
+
+@app.post("/api/goals")
+def add_goal():
+    return change(goals.save_extra)
+
+
+@app.post("/api/goals/<int:goal_id>")
+def edit_goal(goal_id):
+    return change(lambda d: goals.save_extra(d, goal_id))
+
+
+@app.post("/api/goals/<int:goal_id>/delete")
+def remove_goal(goal_id):
+    return change(lambda d: goals.delete_extra(goal_id))
+
+
+@app.post("/api/goals/<int:goal_id>/tick")
+def tick_goal(goal_id):
+    return change(lambda d: goals.tick(goal_id, bool(d.get("done"))))
 
 
 def already_running():

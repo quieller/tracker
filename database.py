@@ -49,6 +49,20 @@ def setup():
         # The goal is locked per day, so lowering it later doesn't rewrite history
         db.execute("CREATE TABLE IF NOT EXISTS goals (day TEXT PRIMARY KEY, seconds REAL NOT NULL)")
 
+        # Goal settings and the extra goals you add on the website
+        db.execute("CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL)")
+        db.execute(
+            """CREATE TABLE IF NOT EXISTS extra_goals (
+                   id      INTEGER PRIMARY KEY AUTOINCREMENT,
+                   name    TEXT NOT NULL,
+                   app     TEXT NOT NULL DEFAULT '',   -- empty = tick it off yourself
+                   minutes INTEGER NOT NULL DEFAULT 0,
+                   days    INTEGER NOT NULL DEFAULT 0, -- 0 = no end date
+                   start   TEXT NOT NULL
+               )"""
+        )
+        db.execute("CREATE TABLE IF NOT EXISTS ticks (goal INTEGER, day TEXT, PRIMARY KEY (goal, day))")
+
         # Upgrade data from the first version (happens only once)
         columns = [row[1] for row in db.execute("PRAGMA table_info(usage)")]
         if "coded" not in columns:
@@ -67,11 +81,20 @@ def setup():
                 )
 
 
+def read_setting(db, name, default):
+    row = db.execute("SELECT value FROM settings WHERE name = ?", (name,)).fetchone()
+    return row[0] if row else default
+
+
+def goal_minutes():
+    with connect() as db:
+        return int(read_setting(db, "goal_minutes", config.DAILY_GOAL_MINUTES))
+
+
 def add_time(day, app, seconds, coded=0):
     with connect() as db:
-        db.execute(
-            "INSERT OR IGNORE INTO goals VALUES (?, ?)", (day, config.DAILY_GOAL_MINUTES * 60)
-        )
+        minutes = int(read_setting(db, "goal_minutes", config.DAILY_GOAL_MINUTES))
+        db.execute("INSERT OR IGNORE INTO goals VALUES (?, ?)", (day, minutes * 60))
         # Clock set back to an older day? Record the time, but no coding credit
         newest = db.execute("SELECT MAX(day) FROM usage").fetchone()[0]
         if newest and day < newest:
