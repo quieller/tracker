@@ -120,6 +120,8 @@ function showSummary(s) {
     ? "Daily goal complete"
     : `${formatTime(Math.ceil((s.goal_seconds - s.coding_today) / 60) * 60)} to go to ${s.streak ? "keep" : "start"} your streak`;
 
+  showGoals(s);   // from goals.js
+
   $("xp-fill").style.width = `${(s.level_xp / s.xp_per_level) * 100}%`;
   $("xp-numbers").textContent = `${s.level_xp} / ${s.xp_per_level} XP to next level`;
 

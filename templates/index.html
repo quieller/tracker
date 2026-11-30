@@ -58,9 +58,38 @@
       <div class="bar"><div class="fill green" id="goal-fill"></div></div>
       <small id="goal-numbers"></small>
 
+      <small id="challenge"></small>
+      <details>
+        <summary>Edit goal</summary>
+        <form class="goal-form" id="main-form">
+          <label>Coding minutes per day <input name="minutes" type="number" min="1" max="1440" required></label>
+          <label>Lasts how many days (0 = no end) <input name="days" type="number" min="0" max="3650" required></label>
+          <button class="btn text-btn">Save</button>
+          <small>Raising counts today. Lowering starts tomorrow.</small>
+        </form>
+      </details>
+
       <h3>Level <span id="level">1</span></h3>
       <div class="bar"><div class="fill yellow" id="xp-fill"></div></div>
       <small id="xp-numbers"></small>
+    </section>
+
+    <!-- Extra goals -->
+    <section class="card wide">
+      <h3>More goals today</h3>
+      <small>These don't change your streak.</small>
+      <ul class="goal-list" id="goal-list"></ul>
+      <form class="goal-form" id="extra-form">
+        <h3 id="extra-title">Add a goal</h3>
+        <label>Name <input name="name" maxlength="60" required placeholder="e.g. Duolingo lesson"></label>
+        <label>How it's checked <select name="app" id="app-select"><option value="">I tick it off myself</option></select></label>
+        <label id="minutes-label" hidden>Minutes per day <input name="minutes" type="number" min="1" max="1440" value="15"></label>
+        <label>Lasts how many days (0 = no end) <input name="days" type="number" min="0" max="3650" value="0" required></label>
+        <div>
+          <button class="btn text-btn" id="extra-save">Add goal</button>
+          <button class="btn text-btn" type="button" id="extra-cancel" hidden>Cancel</button>
+        </div>
+      </form>
     </section>
 
     <!-- Calendar -->
@@ -89,6 +118,7 @@
   </main>
 
   <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='goals.js') }}"></script>
   <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
