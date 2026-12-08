@@ -14,8 +14,9 @@ function applyTheme(theme) {
   const button = $("theme-toggle");
   const icon = $("theme-icon");
   if (button) {
-    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    const label = dark ? t("theme.light") : t("theme.dark");
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
   }
   if (icon) icon.textContent = dark ? "◐" : "◑";
 }
@@ -119,8 +120,6 @@ function showSummary(s) {
   $("goal-text").textContent = goalMet
     ? "Daily goal complete"
     : `${formatTime(Math.ceil((s.goal_seconds - s.coding_today) / 60) * 60)} to go to ${s.streak ? "keep" : "start"} your streak`;
-
-  showGoals(s);   // from goals.js
 
   $("xp-fill").style.width = `${(s.level_xp / s.xp_per_level) * 100}%`;
   $("xp-numbers").textContent = `${s.level_xp} / ${s.xp_per_level} XP to next level`;
